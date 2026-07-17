@@ -1,0 +1,118 @@
+================================================================
+  SAMSUNG CRM — ONLINE DEPLOYMENT GUIDE
+  Host on Render.com (FREE) — Takes 15 minutes
+  Islam Abouzaid · Cupola Teleservices
+================================================================
+
+YOUR ADMIN LOGIN (ready from day 1):
+  Username:  AMIND
+  Password:  Hannah@2026
+  Role:      Admin (full access)
+
+================================================================
+STEP 1 — CREATE A GITHUB ACCOUNT (if you don't have one)
+================================================================
+1. Go to https://github.com
+2. Click "Sign up" → use your work email
+3. Verify your email and complete setup
+
+================================================================
+STEP 2 — UPLOAD THE CRM CODE TO GITHUB
+================================================================
+1. Go to https://github.com/new
+2. Repository name: samsung-crm
+3. Set to Private (recommended)
+4. Click "Create repository"
+
+5. On the next page, click "uploading an existing file"
+6. Extract the ZIP from this chat
+7. Drag ALL files from the extracted folder into the GitHub page
+8. Scroll down → click "Commit changes"
+
+================================================================
+STEP 3 — CREATE A RENDER ACCOUNT (free)
+================================================================
+1. Go to https://render.com
+2. Click "Get Started for Free"
+3. Sign up using your GitHub account (click "GitHub" button)
+4. Authorize Render to access your GitHub
+
+================================================================
+STEP 4 — DEPLOY ON RENDER
+================================================================
+1. In Render dashboard, click "New +" → "Web Service"
+2. Click "Connect" next to your "samsung-crm" repository
+3. Fill in these settings:
+   Name:           samsung-crm
+   Region:         Frankfurt (EU) or Oregon (US) — your choice
+   Branch:         main
+   Build Command:  cd frontend && npm install && npm run build && cd ../backend && npm install
+   Start Command:  cd backend && node server.js
+   Plan:           Free
+
+4. Scroll down to "Environment Variables" → click "Add Environment Variable":
+   Key: JWT_SECRET    Value: (type any long random text, e.g. SamsungCRM_Islam_Cupola_2024_Secret_Key)
+   Key: NODE_ENV      Value: production
+
+5. Click "Create Web Service"
+6. Wait 3-5 minutes for deployment to complete
+
+================================================================
+STEP 5 — GET YOUR LINK
+================================================================
+After deployment, Render shows you a URL like:
+   https://samsung-crm-xxxx.onrender.com
+
+That is your CRM link. Share it with your team.
+
+================================================================
+STEP 6 — FIRST LOGIN
+================================================================
+1. Open the link in any browser
+2. Username: AMIND
+3. Password: Hannah@2026
+4. You are now inside the CRM as Admin
+
+================================================================
+HOW TO ADD MORE USERS (from inside the CRM)
+================================================================
+1. Login as AMIND
+2. Click "Users" in the left sidebar
+3. Click "Add User" button
+4. Fill in: Full Name, Username, Password, Role
+   Roles: Agent (basic) / Team Leader / Admin (full access)
+5. Click "Create User"
+6. Share the username and password with that person
+
+================================================================
+HOW TO REMOVE / DEACTIVATE A USER
+================================================================
+1. Go to Users page
+2. Find the user → click the X (deactivate) icon
+3. Their account is disabled — they cannot login anymore
+4. Their tickets and history are preserved
+
+================================================================
+IMPORTANT NOTES
+================================================================
+• Free Render plan: the site sleeps after 15 min of inactivity.
+  First visit after sleeping takes ~30 seconds to wake up.
+  To avoid this: upgrade to Render Starter ($7/month) — always on.
+
+• The database is stored on Render's disk. For production use,
+  consider upgrading to a paid plan for persistent storage,
+  or ask your IT team to set up a PostgreSQL database.
+
+• Your link works on any device: PC, phone, tablet.
+  No app to install — just open the link in any browser.
+
+================================================================
+NEED TO UPDATE THE CRM LATER?
+================================================================
+1. Make changes to the files
+2. Upload new files to GitHub (replace old ones)
+3. Render automatically redeploys within 2-3 minutes
+
+================================================================
+  Developed and Created by Islam Abouzaid - Cupola Teleservices
+================================================================

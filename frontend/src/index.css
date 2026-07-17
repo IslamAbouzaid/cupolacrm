@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-slate-50 text-slate-800 antialiased; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  * { box-sizing: border-box; }
+}
+
+@layer components {
+  .btn-primary { @apply bg-navy-700 hover:bg-navy-800 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all active:scale-95 disabled:opacity-50; }
+  .btn-secondary { @apply bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 px-4 py-2 rounded-lg text-sm font-medium transition-all active:scale-95; }
+  .btn-danger { @apply bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all active:scale-95; }
+  .btn-success { @apply bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-all active:scale-95; }
+  .input { @apply w-full border border-slate-200 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-400 focus:border-transparent bg-white; }
+  .card { @apply bg-white rounded-xl border border-slate-200 shadow-sm; }
+  .kpi-card { @apply bg-white rounded-xl border border-slate-200 shadow-sm p-4; }
+  .badge { @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium; }
+  .sidebar-link { @apply flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-all; }
+  .sidebar-link.active { @apply bg-navy-600 text-white; }
+  .sidebar-link:not(.active) { @apply text-slate-300 hover:bg-navy-800 hover:text-white; }
+  .table-row { @apply border-b border-slate-100 hover:bg-slate-50 transition-colors; }
+  .th { @apply text-xs font-semibold text-slate-500 uppercase tracking-wider px-4 py-3 text-left; }
+  .td { @apply px-4 py-3 text-sm text-slate-700; }
+}
+
+.sidebar { @apply fixed left-0 top-0 h-screen w-56 bg-navy-900 flex flex-col z-30; }
+.main-content { @apply ml-56 min-h-screen; }
+
+@keyframes fade-in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.fade-in { animation: fade-in 0.2s ease-out; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
